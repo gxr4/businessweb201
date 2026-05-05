@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOTORHAUS — Find Your Drive</title>
+    <link rel="stylesheet" href="styless.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap');
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --black: #0e0e0e;
+            --white: #f5f3ef;
+            --red: #c0392b;
+            --gray: #5a5a5a;
+            --light: #e8e5df;
+        }
+
+        body {
+            background: var(--white);
+            color: var(--black);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* NAV */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 40px;
+            border-bottom: 1px solid var(--black);
+            position: sticky;
+            top: 0;
+            background: var(--white);
+            z-index: 10;
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            letter-spacing: 3px;
+        }
+
+        .logo span { color: var(--red); }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 32px;
+        }
+
+        nav ul a {
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 500;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        nav ul a:hover { color: var(--red); }
+
+        .nav-cta {
+            background: var(--black);
+            color: var(--white) !important;
+            padding: 8px 18px;
+        }
+
+        .nav-cta:hover { background: var(--red); color: var(--white) !important; }
+
+        /* HERO */
+        .hero {
+            padding: 80px 40px 60px;
+            border-bottom: 1px solid var(--black);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(60px, 8vw, 110px);
+            line-height: 0.95;
+            letter-spacing: 2px;
+        }
+
+        .hero-text h1 em {
+            font-style: normal;
+            color: var(--red);
+        }
+
+        .hero-text p {
+            margin-top: 20px;
+            color: var(--gray);
+            max-width: 380px;
+            font-weight: 300;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            background: var(--black);
+            border: 1px solid var(--black);
+        }
+
+        .stat {
+            background: var(--white);
+            padding: 28px;
+        }
+
+        .stat-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 48px;
+            color: var(--red);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gray);
+            margin-top: 4px;
+        }
+
+        /* SEARCH BAR */
+        .search-bar {
+            padding: 28px 40px;
+            border-bottom: 1px solid var(--black);
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-bar label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+            color: var(--gray);
+            margin-right: 4px;
+        }
+
+        select, input[type="text"] {
+            border: 1px solid var(--black);
+            background: transparent;
+            padding: 9px 14px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        select:focus, input[type="text"]:focus { border-color: var(--red); }
+
+        .btn {
+            background: var(--black);
+            color: var(--white);
+            border: none;
+            padding: 10px 24px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .btn:hover { background: var(--red); }
+
+        /* LISTINGS */
+        .listings-header {
+            padding: 24px 40px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .listings-header h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 32px;
+            letter-spacing: 2px;
+        }
+
+        .listings-header span { font-size: 13px; color: var(--gray); }
+
+        .listings {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--black);
+            margin: 20px 40px;
+            border: 1px solid var(--black);
+        }
+
+        .card {
+            background: var(--white);
+            padding: 0;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .card:hover { background: var(--light); }
+
+        .card-img {
+            width: 100%;
+            aspect-ratio: 16/10;
+            object-fit: cover;
+            display: block;
+            background: var(--light);
+            font-size: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            letter-spacing: 0;
+            font-family: sans-serif;
+        }
+
+        .card-body { padding: 20px; }
+
+        .card-badge {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--red);
+            font-weight: 500;
+        }
+
+        .card-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 22px;
+            letter-spacing: 1px;
+            margin: 4px 0;
+        }
+
+        .card-specs {
+            font-size: 12px;
+            color: var(--gray);
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .card-specs span::before { content: "· "; }
+        .card-specs span:first-child::before { content: ""; }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--light);
+            padding-top: 14px;
+        }
+
+        .card-price {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 26px;
+            letter-spacing: 1px;
+        }
+
+        .card-price sub {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 11px;
+            letter-spacing: 0;
+            font-weight: 300;
+            color: var(--gray);
+            vertical-align: baseline;
+        }
+
+        .btn-sm {
+            background: transparent;
+            color: var(--black);
+            border: 1px solid var(--black);
+            padding: 7px 16px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .btn-sm:hover { background: var(--black); color: var(--white); }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid var(--black);
+            padding: 24px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        footer .logo { font-size: 20px; }
+
+        @media (max-width: 768px) {
+            .hero { grid-template-columns: 1fr; }
+            .listings { grid-template-columns: 1fr; }
+            nav ul { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="logo">MOTOR<span>HAUS</span></div>
+    <ul>
+        <li><a href="#">New Cars</a></li>
+        <li><a href="#">Used Cars</a></li>
+        <li><a href="#">Financing</a></li>
+        <li><a href="#">Compare</a></li>
+        <li><a href="#" class="nav-cta">Sell My Car</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-text">
+        <h1>FIND<br>YOUR<br><em>DRIVE.</em></h1>
+        <p>Thousands of vehicles. No nonsense. Just the car that fits your life, your budget, and your taste.</p>
+    </div>
+    <div class="hero-stats">
+        <div class="stat">
+            <div class="stat-num">4,200+</div>
+            <div class="stat-label">Vehicles Listed</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num">98%</div>
+            <div class="stat-label">Buyer Satisfaction</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num">$0</div>
+            <div class="stat-label">Listing Fees</div>
+        </div>
+        <div class="stat">
+            <div class="stat-num">3 Days</div>
+            <div class="stat-label">Avg. Time to Deal</div>
+        </div>
+    </div>
+</section>
+
+<!-- SEARCH -->
+<div class="search-bar">
+    <label>Make</label>
+    <select>
+        <option>Any</option>
+        <option>Toyota</option>
+        <option>Ford</option>
+        <option>BMW</option>
+        <option>Honda</option>
+        <option>Mercedes-Benz</option>
+        <option>Chevrolet</option>
+    </select>
+
+    <label>Type</label>
+    <select>
+        <option>Any</option>
+        <option>Sedan</option>
+        <option>SUV</option>
+        <option>Truck</option>
+        <option>Coupe</option>
+        <option>Electric</option>
+    </select>
+
+    <label>Max Price</label>
+    <select>
+        <option>Any</option>
+        <option>$10,000</option>
+        <option>$20,000</option>
+        <option>$35,000</option>
+        <option>$50,000</option>
+        <option>$100,000+</option>
+    </select>
+
+    <label>Year</label>
+    <select>
+        <option>Any</option>
+        <option>2024–2026</option>
+        <option>2020–2023</option>
+        <option>2015–2019</option>
+        <option>Before 2015</option>
+    </select>
+
+    <button class="btn">Search</button>
+</div>
+
+<!-- LISTINGS -->
+<div class="listings-header">
+    <h2>Featured Listings</h2>
+    <span>Showing 6 of 4,214 results</span>
+</div>
+
+<div class="listings">
+
+    <div class="card">
+        <div class="card-img">
+            <img src="images/Toyota_Camry_AXVH80_2.5_HEV_Platinum_White_Pearl_Mica_05.jpg" alt="Screenshot of Activity 1">
+        </div>
+        <div class="card-body">
+            <div class="card-badge">● New Arrival</div>
+            <div class="card-title">2024 Toyota Camry XSE</div>
+            <div class="card-specs">
+                <span>28,400 mi</span>
+                <span>Automatic</span>
+                <span>2.5L 4-Cyl</span>
+                <span>Midnight Black</span>
+            </div>
+            <div class="card-footer">
+                <div class="card-price">$27,990 <sub>/or finance</sub></div>
+                <button class="btn-sm">View</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-img">
+            <img src="images/2023_ford_bronco-sport_4dr-suv_badlands_fq_oem_1_1600.avif" alt="Screenshot of Activity 1">
+        </div>
+        <div class="card-body">
+            <div class="card-badge">● Hot Deal</div>
+            <div class="card-title">2022 Ford Bronco Sport</div>
+            <div class="card-specs">
+                <span>41,200 mi</span>
+                <span>Automatic</span>
+                <span>1.5L EcoBoost</span>
+                <span>Cactus Gray</span>
+            </div>
+            <div class="card-footer">
+                <div class="card-price">$31,500 <sub>/or finance</sub></div>
+                <button class="btn-sm">View</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-img">
+            <img src="images/2023-bmw-3-series.jpg" alt="Screenshot of Activity 1">
+        </div>
+        <div class="card-body">
+            <div class="card-badge">● Certified Pre-Owned</div>
+            <div class="card-title">2023 BMW 330i xDrive</div>
+            <div class="card-specs">
+                <span>18,900 mi</span>
+                <span>Automatic</span>
+                <span>2.0L Turbo</span>
+                <span>Alpine White</span>
+            </div>
+            <div class="card-footer">
+                <div class="card-price">$44,750 <sub>/or finance</sub></div>
+                <button class="btn-sm">View</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-img">
+            <img src="images/Tesla_Model_3_2024-01@2x.jpg" alt="Screenshot of Activity 1">
+        </div>
+        <div class="card-body">
+            <div class="card-badge">● Electric</div>
+            <div class="card-title">2024 Tesla Model 3 LR</div>
+            <div class="card-specs">
+                <span>9,100 mi</span>
+                <span>Single Speed</span>
+                <span>358 mi Range</span>
+                <span>Pearl White</span>
+            </div>
+            <div class="card-footer">
+                <div class="card-price">$38,200 <sub>/or finance</sub></div>
+                <button class="btn-sm">View</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-img">
+            <img src="images/2022-chevrolet-silverado-14-1631133451.avif" alt="Screenshot of Activity 1">
+        </div>
+        <div class="card-body">
+            <div class="card-badge">● Low Miles</div>
+            <div class="card-title">2023 Chevy Silverado LTZ</div>
+            <div class="card-specs">
+                <span>22,300 mi</span>
+                <span>Automatic</span>
+                <span>5.3L V8</span>
+                <span>Midnight Blue</span>
+            </div>
+            <div class="card-footer">
+                <div class="card-price">$52,400 <sub>/or finance</sub></div>
+                <button class="btn-sm">View</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-img">
+            <img src="images/2b00b21fbe447744c5089b3df3b149a1.jpg" alt="Screenshot of Activity 1">
+        </div>
+        <div class="card-body">
+            <div class="card-badge">● Price Drop</div>
+            <div class="card-title">2021 Honda CR-V EX-L</div>
+            <div class="card-specs">
+                <span>53,700 mi</span>
+                <span>CVT</span>
+                <span>1.5L Turbo</span>
+                <span>Lunar Silver</span>
+            </div>
+            <div class="card-footer">
+                <div class="card-price">$24,900 <sub>/or finance</sub></div>
+                <button class="btn-sm">View</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div style="text-align:center; padding: 20px 40px;">
+    <button class="btn" style="padding: 12px 40px;">Load More Listings</button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div class="logo">MOTOR<span style="color:var(--red)">HAUS</span></div>
+    <div>© 2026 Motorhaus Inc. — All rights reserved.</div>
+    <div>Privacy · Terms · Contact</div>
+</footer>
+
+</body>
+</html>

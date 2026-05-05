@@ -1,0 +1,22 @@
+.card-img {
+    width: 100%;
+    aspect-ratio: 16/10;
+    overflow: hidden; /* important */
+    background: var(--light);
+}
+
+.card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* makes all images same size without distortion */
+    display: block;
+}
+
+.listings {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--black);
+    margin: 20px 40px;
+    border: 1px solid var(--black);
+}
